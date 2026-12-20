@@ -305,7 +305,8 @@ same check. The two deploys are separate: neither one ships the other.
 The project (attic-b6j.pages.dev) was made on 2026-12-20 with `npx wrangler pages project create attic --production-branch main --force`:
 without `--force`, wrangler tries to make a Workers project instead. Deploys don't need it. The domain was attached through the
 Pages API with the token in `~/.config/kb/config.json`, which can't see DNS, so KB added the record by hand: CNAME `attic` →
-`attic-b6j.pages.dev`, proxied. The WAF and redirect settings below cover kaushik.sh only.
+`attic-b6j.pages.dev`, proxied. The WAF rule below only matches `/talks`,
+and the bulk redirect only kb-blog's pages.dev, so neither touches this page.
 
 Static-only (no functions/), so no bundle gotcha here — but run from repo
 root anyway. Verify on `https://kaushik.sh/...?cb=<n>`: since 2026-10-03
