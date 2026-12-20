@@ -60,6 +60,7 @@ i img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:8px
 .facts{background:var(--side)}
 .facts .in,.end{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px;padding-block:clamp(36px,5vw,64px)}
 .facts h2{font-size:24px;line-height:1.2;margin-bottom:8px}
+.facts .proof{margin-top:10px}
 .end{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px}
 .end h3{margin-bottom:6px}.end p+p{margin-top:10px}
 footer{border-top:1px solid var(--line)}footer p{padding-block:22px 48px}
@@ -153,7 +154,8 @@ footer{border-top:1px solid var(--line)}footer p{padding-block:22px 48px}
 </div>
 <div class="facts">
   <div class="in">
-    <section><h2>Photos never leave your Mac</h2><p class="quiet">Attic has no permission to use the network, so macOS blocks it from the internet. No account, no AI company.</p></section>
+    <section><h2>Photos never leave your Mac</h2><p class="quiet">Attic has no permission to use the network, so macOS blocks it from the internet. No account, no AI company.</p>
+      <p class="proof">Don’t take my word for it: <a href="https://github.com/kaushikb9/attic">read the code on GitHub</a>, or <a href="https://github.com/kaushikb9/attic#private-and-you-can-check">run the privacy check</a> on your own Mac.</p></section>
     <section><h2>Ready in about 15 seconds</h2><p class="quiet">That’s for about 1,500 real photos on an M4. After that, only new and edited photos are looked at again.</p></section>
     <section><h2>You decide</h2><p class="quiet">Nothing is deleted until you say so. Photos asks once more, and you can restore deleted photos for 30 days.</p></section>
   </div>

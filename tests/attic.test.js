@@ -20,6 +20,13 @@ test("attic page: the download is the stable link, so a new release needs no edi
   assert.ok(refs.includes("https://github.com/kaushikb9/attic/releases/latest/download/Attic.dmg"), "the stable Attic.dmg link is gone from sites/attic/index.html");
 });
 
+test("attic page: the privacy claim links to its proof (KB, 2026-12-20: people should be able to verify it themselves)", () => {
+  const claim = html.match(/<h2>Photos never leave your Mac<\/h2>[\s\S]*?<\/section>/);
+  assert.ok(claim, "the privacy section is gone from sites/attic/index.html");
+  for (const href of ["https://github.com/kaushikb9/attic", "https://github.com/kaushikb9/attic#private-and-you-can-check"])
+    assert.ok(claim[0].includes(`href="${href}"`), `the privacy section must link ${href}`);
+});
+
 test("attic page: the link preview is an absolute URL to a file that ships", () => {
   const img = html.match(/property="og:image" content="https:\/\/attic\.kaushik\.sh\/([^"]+)"/);
   assert.ok(img, "og:image must be an absolute https://attic.kaushik.sh/ URL");
