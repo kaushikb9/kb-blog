@@ -302,6 +302,10 @@ npm run deploy   # = ./check.sh && npx wrangler pages deploy dist --project-name
 
 `npm run deploy:attic` ships Attic's page alone (`sites/attic/` → Pages project `attic`, attic.kaushik.sh), after the
 same check. The two deploys are separate: neither one ships the other.
+The project (attic-b6j.pages.dev) was made on 2026-12-20 with `npx wrangler pages project create attic --production-branch main --force`:
+without `--force`, wrangler tries to make a Workers project instead. Deploys don't need it. The domain was attached through the
+Pages API with the token in `~/.config/kb/config.json`, which can't see DNS, so KB added the record by hand: CNAME `attic` →
+`attic-b6j.pages.dev`, proxied. The WAF and redirect settings below cover kaushik.sh only.
 
 Static-only (no functions/), so no bundle gotcha here — but run from repo
 root anyway. Verify on `https://kaushik.sh/...?cb=<n>`: since 2026-10-03
