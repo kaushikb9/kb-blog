@@ -10,7 +10,8 @@
     "skin": "node tools/skin.js",
     "portraits": "node tools/portraits.js",
     "showcase": "node tools/showcase.js",
-    "deploy": "./check.sh && npx wrangler pages deploy dist --project-name kb-blog --branch main"
+    "deploy": "./check.sh && npx wrangler pages deploy dist --project-name kb-blog --branch main",
+    "deploy:attic": "./check.sh && npx wrangler pages deploy sites/attic --project-name attic --branch main"
   },
   "keywords": [],
   "author": "",

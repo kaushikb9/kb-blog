@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attic: clean up your photos without uploading them</title>
+<meta name="description" content="A Mac app for your Apple Photos library: duplicates, retakes, and the best of every event. Your photos never leave your Mac.">
+<link rel="canonical" href="https://attic.kaushik.sh/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Attic">
+<meta property="og:url" content="https://attic.kaushik.sh/">
+<meta property="og:title" content="Attic: clean up your photos without uploading them">
+<meta property="og:description" content="A Mac app for your Apple Photos library: duplicates, retakes, and the best of every event. Your photos never leave your Mac.">
+<meta property="og:image" content="https://attic.kaushik.sh/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Five tries at a photo of a terrier. The best one is lit and framed, the other four are faded.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eef4f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#232327" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+/* The app's own two looks (Theme.swift in the attic repo): Daylight and Darkroom, following the system. */
+:root{color-scheme:light dark;--bg:#fff;--side:#eef4f8;--ink:#10202c;--muted:#566672;--line:#d5dee5;--accent:#0a6699;--on:#fff;--keep:#0a6699;--veil:.4;--sat:.5}
+@media(prefers-color-scheme:dark){:root{--bg:#1a1a1d;--side:#232327;--ink:#f4f2ee;--muted:#a5a3a0;--line:#45454c;--accent:#ff8468;--on:#2a0f08;--keep:#f4f2ee;--veil:.55;--sat:.4}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p{margin:0}img{display:block}
+h1,h2{letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,64px)}h2{font-size:clamp(24px,2.6vw,32px)}h3{font-size:19px;line-height:1.3}
+a{color:var(--accent);text-underline-offset:3px}a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.in{max-width:1200px;margin:auto;padding-inline:max(4vw,20px)}
+.quiet{color:var(--muted)}
+
+/* A photo: lit stays, faded goes, framed is the one the app suggests keeping. */
+i{position:relative;display:block}
+i img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
+.go img{filter:saturate(var(--sat))}
+.go::after{content:"";position:absolute;inset:0;border-radius:8px;background:var(--bg);opacity:var(--veil)}
+.keep img{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--keep)}
+
+.sheet{--veil:.72;display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:5px;padding:5px;background:var(--side)}
+.sheet img,.sheet i::after{border-radius:3px}
+.sheet .go img{animation:fade 1s 1.1s backwards}.sheet .go::after{animation:veil 1s 1.1s backwards}
+@keyframes fade{from{filter:saturate(1)}}@keyframes veil{from{opacity:0}}
+
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 64px;align-items:end;padding-block:clamp(28px,4vw,52px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:14px}
+.get{display:inline-flex;align-items:center;min-height:48px;margin:20px 0 10px;padding:0 22px;border-radius:12px;background:var(--accent);color:var(--on);font-weight:600;text-decoration:none}
+@media(hover:hover){.get:hover{opacity:.88}}
+.small{font-size:15px}
+
+.row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px 56px;align-items:center;border-top:1px solid var(--line);padding-block:clamp(30px,4vw,52px)}
+.row h2{margin-bottom:10px}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;padding:6px}
+
+.facts{background:var(--side)}
+.facts .in,.end{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px;padding-block:clamp(36px,5vw,64px)}
+.facts h2{font-size:24px;line-height:1.2;margin-bottom:8px}
+.end{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px}
+.end h3{margin-bottom:6px}.end p+p{margin-top:10px}
+footer{border-top:1px solid var(--line)}footer p{padding-block:22px 48px}
+
+@media(max-width:760px){
+  .sheet{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:4px}.sheet i:nth-child(n+31){display:none} /* five full rows */
+  .top,.row,.facts .in,.end{grid-template-columns:minmax(0,1fr)}
+  .strip{gap:12px;padding:4px}.keep img{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--keep)}
+}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="sheet" role="img" aria-label="A roll of photos. The duplicates and weaker tries have faded, and the ones worth keeping stay lit.">
+<i><img src="photos/beach-umbrella.webp" alt="" width="480" height="640"></i>
+<i class="go"><img src="photos/terrier-blurred.webp" alt="" width="480" height="640"></i>
+<i class="go"><img src="photos/terrier-close.webp" alt="" width="480" height="640"></i>
+<i class="go"><img src="photos/terrier-dark.webp" alt="" width="480" height="640"></i>
+<i class="go"><img src="photos/terrier-tilted.webp" alt="" width="480" height="640"></i>
+<i><img src="photos/terrier.webp" alt="" width="480" height="640"></i>
+<i><img src="photos/city-lights.webp" alt="" width="480" height="640"></i>
+<i><img src="photos/sunset.webp" alt="" width="480" height="640"></i>
+<i><img src="photos/mountain-snow.webp" alt="" width="480" height="640"></i>
+<i class="go"><img src="photos/pasta-tilted.webp" alt="" width="480" height="640"></i>
+<i class="go"><img src="photos/pasta-blurred.webp" alt="" width="480" height="640"></i>
+<i><img src="photos/pasta.webp" alt="" width="480" height="640"></i>
+<i><img src="photos/beach-sunset.webp" alt="" width="480" height="640"></i>
+<i class="go"><img src="photos/fjord.webp" alt="" width="480" height="640"></i>
+<i class="go"><img src="photos/puppy-blurred.webp" alt="" width="480" height="640"></i>
+<i><img src="photos/puppy.webp" alt="" width="480" height="640"></i>
+<i class="go"><img src="photos/puppy-dark.webp" alt="" width="480" height="640"></i>
+<i class="go"><img src="photos/puppy-close.webp" alt="" width="480" height="640"></i>
+<i><img src="photos/city-bridge.webp" alt="" width="480" height="640"></i>
+<i><img src="photos/beach-rocks.webp" alt="" width="480" height="640"></i>
+<i><img src="photos/mountain-dawn.webp" alt="" width="480" height="640"></i>
+<i class="go"><img src="photos/sunset.webp" alt="" width="480" height="640"></i>
+<i><img src="photos/lake.webp" alt="" width="480" height="640"></i>
+<i class="go"><img src="photos/lake-tilted.webp" alt="" width="480" height="640"></i>
+<i class="go"><img src="photos/lake-blurred.webp" alt="" width="480" height="640"></i>
+<i><img src="photos/beach-stripes.webp" alt="" width="480" height="640"></i>
+<i><img src="photos/city-river.webp" alt="" width="480" height="640"></i>
+<i><img src="photos/city-dusk.webp" alt="" width="480" height="640"></i>
+<i><img src="photos/mountain-meadow.webp" alt="" width="480" height="640"></i>
+<i><img src="photos/beach-cove.webp" alt="" width="480" height="640"></i>
+<i class="go"><img src="photos/city-river.webp" alt="" width="480" height="640"></i>
+<i><img src="photos/mountain-ice.webp" alt="" width="480" height="640"></i>
+<i><img src="photos/fjord.webp" alt="" width="480" height="640"></i>
+</div>
+<main>
+<div class="in top">
+  <div>
+    <div class="brand"><img src="icon.png" alt="" width="40" height="40">Attic</div>
+    <h1>Clean up your photos without uploading them.</h1>
+  </div>
+  <div>
+    <p>A free Mac app for your Apple Photos library. It suggests which photos to keep and which to let go.</p>
+    <a class="get" href="https://github.com/kaushikb9/attic/releases/latest/download/Attic.dmg">Download for Mac</a>
+    <p class="quiet small">macOS 15 or later, Apple Silicon</p>
+  </div>
+</div>
+<div class="in">
+  <section class="row">
+    <div><h2>Retakes</h2><p class="quiet">You took five to get one where the dog sat still. Attic suggests the one to keep and says what’s wrong with the rest.</p></div>
+    <div class="strip" role="img" aria-label="Five tries at a photo of a terrier. The sharp, well-framed one is kept; the blurred, tilted, dark and too-close ones are faded.">
+<i class="go"><img src="photos/terrier-blurred.webp" alt="" width="480" height="640" loading="lazy"></i>
+<i class="go"><img src="photos/terrier-close.webp" alt="" width="480" height="640" loading="lazy"></i>
+<i class="go"><img src="photos/terrier-dark.webp" alt="" width="480" height="640" loading="lazy"></i>
+<i class="go"><img src="photos/terrier-tilted.webp" alt="" width="480" height="640" loading="lazy"></i>
+<i class="keep"><img src="photos/terrier.webp" alt="" width="480" height="640" loading="lazy"></i>
+</div>
+  </section>
+  <section class="row">
+    <div><h2>Duplicates</h2><p class="quiet">The same photo came back from a chat, a friend and a second import. Attic finds copies even years apart and keeps the full-size original.</p></div>
+    <div class="strip" role="img" aria-label="Two photos, each kept, beside its faded duplicate.">
+<i class="keep"><img src="photos/fjord.webp" alt="" width="480" height="640" loading="lazy"></i>
+<i class="go"><img src="photos/fjord.webp" alt="" width="480" height="640" loading="lazy"></i>
+<i class="keep"><img src="photos/sunset.webp" alt="" width="480" height="640" loading="lazy"></i>
+<i class="go"><img src="photos/sunset.webp" alt="" width="480" height="640" loading="lazy"></i>
+</div>
+  </section>
+  <section class="row">
+    <div><h2>Best of every event</h2><p class="quiet">A birthday, a concert, a week at the beach. Attic suggests three photos from each and exports the ones you tick to a folder.</p></div>
+    <div class="strip" role="img" aria-label="Five photos from days at the beach, with three picked: a sunset, a plate of pasta and the terrier.">
+<i class="keep"><img src="photos/beach-sunset.webp" alt="" width="480" height="640" loading="lazy"></i>
+<i class="keep"><img src="photos/pasta.webp" alt="" width="480" height="640" loading="lazy"></i>
+<i class="keep"><img src="photos/terrier.webp" alt="" width="480" height="640" loading="lazy"></i>
+<i class="go"><img src="photos/beach-cove.webp" alt="" width="480" height="640" loading="lazy"></i>
+<i class="go"><img src="photos/beach-umbrella.webp" alt="" width="480" height="640" loading="lazy"></i>
+</div>
+  </section>
+</div>
+<div class="facts">
+  <div class="in">
+    <section><h2>Photos never leave your Mac</h2><p class="quiet">Attic has no permission to use the network, so macOS blocks it from the internet. No account, no AI company.</p></section>
+    <section><h2>Ready in about 15 seconds</h2><p class="quiet">That’s for about 1,500 real photos on an M4. After that, only new and edited photos are looked at again.</p></section>
+    <section><h2>You decide</h2><p class="quiet">Nothing is deleted until you say so. Photos asks once more, and you can restore deleted photos for 30 days.</p></section>
+  </div>
+</div>
+<div class="in end">
+  <section>
+    <h3>Opening it the first time</h3>
+    <p class="quiet">macOS will say it can’t verify Attic, because it isn’t in Apple’s paid developer programme. Click Done, then go to System Settings › Privacy &amp; Security, scroll down to Security and click Open Anyway.</p>
+  </section>
+  <section>
+    <h3>Good to know</h3>
+    <p class="quiet">Attic has no chat box, doesn’t look at videos, and has no iPhone version. With iCloud Photos, deleting a photo here deletes it on your other devices too.</p>
+    <p class="quiet">Two things go through Apple, and only when you ask. Exporting a photo that’s only in iCloud has Photos download the original. “Name places with Apple Maps”, off by default, sends an event’s approximate location, never a photo.</p>
+  </section>
+</div>
+</main>
+<footer><p class="in quiet small">A hobby project by <a href="https://kaushik.sh">Kaushik</a>. Free and open source, <a href="https://github.com/kaushikb9/attic">on GitHub</a>. The photos here are public domain, from <a href="https://github.com/kaushikb9/attic/blob/main/Resources/Demo/CREDITS.md">StockSnap</a>.</p></footer>
+</body>
+</html>

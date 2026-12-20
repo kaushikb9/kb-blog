@@ -216,6 +216,23 @@ slides carry the talk, so there are no long write-ups.
   in the sitemap. A video's poster is its public thumbnail, downloaded into the
   bundle (KB approved it for JSFoo), never hot-linked.
 
+### Attic's page (`sites/attic/` → attic.kaushik.sh, added 2026-12-20)
+
+The product page for Attic, KB's Mac photo app: one hand-written `index.html`, its photos, and no
+build step or script. It is its own Pages project (`attic`), not part of `dist/`, and no skin touches it.
+- **Why here:** the attic repo is public under a rule that the owner's name, handle and sites stay out of
+  every file and commit, and its `scripts/public-check.sh` enforces that. A page that links to kaushik.sh
+  and GitHub can't pass, so it lives here. Don't loosen that check to move it.
+- **Why this look:** KB picked "Contact sheet" from three working designs (2026-12-20,
+  https://claude.ai/artifact/AHuvDdrSmEnzCtHyK4eHsj): a roll of photos where the duplicates and weaker
+  tries fade on arrival. The colours are the app's own Daylight and Darkroom (`Theme.swift`), following the system.
+- **Words:** "events", never "trips"; "keep" and "let go", with "delete" only for the delete step; "photos
+  never leave your Mac", never "nothing leaves" (place names and iCloud originals go through Apple). `tests/attic.test.js` holds these.
+- **Photos:** the app's public-domain demo library only, never KB's. `Attic --make-demo <dir>` (in the attic
+  repo) writes it; each frame is `cwebp -q 78 -resize 480 0`. `icon.png` and `social.png` are copies of attic's
+  `docs/icon.png` and `docs/social.png`: copy them again if they change there.
+- The download button uses GitHub's `releases/latest/download/Attic.dmg`, so a new release needs no edit here.
+
 ## Invariants (breaking these breaks inbound links/subscribers)
 
 - URLs: `/posts/<slug>/`, `/talks/<slug>/`, `/traces/<date-prefixed-slug>/`, `/about/`,
@@ -282,6 +299,9 @@ slides carry the talk, so there are no long write-ups.
 ```sh
 npm run deploy   # = ./check.sh && npx wrangler pages deploy dist --project-name kb-blog --branch main
 ```
+
+`npm run deploy:attic` ships Attic's page alone (`sites/attic/` → Pages project `attic`, attic.kaushik.sh), after the
+same check. The two deploys are separate: neither one ships the other.
 
 Static-only (no functions/), so no bundle gotcha here — but run from repo
 root anyway. Verify on `https://kaushik.sh/...?cb=<n>`: since 2026-10-03

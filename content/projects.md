@@ -23,9 +23,8 @@ apps:
     image_dark: jot-dark.png
   - name: attic
     showcase: attic
-    line: Clears duplicates and retakes out of Apple Photos and picks the best of every trip. Nothing leaves your Mac.
-    url: https://github.com/kaushikb9/attic/releases/latest
-    label: download
+    line: "A Mac app for your Apple Photos library: duplicates, retakes, and the best of every event. Your photos never leave your Mac."
+    url: https://attic.kaushik.sh
     repo: https://github.com/kaushikb9/attic
     image: attic.png
     image_dark: attic-dark.png
